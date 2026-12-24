@@ -3889,7 +3889,7 @@
       delete item.transferredAt;
       saveArchive();
       renderModalEntries();
-      const full = `${item.title ? item.title + '\n' : ''}${item.body}\n${transferredNote(item)}\n— ${currentMemberName} (نادي جليس)`;
+      const full = `${item.title ? item.title + '\n' : ''}${item.body}`;
       navigator.clipboard.writeText(full).then(() => showToast(COPIED_BEFORE_TEXT)).catch(() => showToast(COPIED_BEFORE_TEXT));
       if (!navigator.clipboard) showToast(COPIED_BEFORE_TEXT);
     }
