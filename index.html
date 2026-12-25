@@ -3822,7 +3822,7 @@
       applySummaryBatch('عادل بن عبدالله الكبيّر', ADIL_SUMMARIES_3, 'jalees_book_summaries_adil_v3');
       applySummaryBatch('عبدالرحمن الجريش', JURAISH_SUMMARIES, 'jalees_book_summaries_juraish_v1');
       applySummaryBatch('عبدالعزيز عبدالله الطويان', TUWAIYAN_SUMMARIES, 'jalees_book_summaries_tuwaiyan_v1');
-      Object.values(archiveData).forEach(list => list.forEach(item => { delete item.transferred; delete item.transferredAt; }));
+      applyGlobalTransferredSignatures();
       saveArchive();
     }
 
@@ -4117,6 +4117,10 @@
       const items = archiveData[currentMemberName] || [];
       const item = items[realIdx];
       if (!item) return;
+      item.transferred = true;
+      delete item.transferredAt;
+      saveArchive();
+      renderModalEntries();
       const full = `${item.title ? item.title + '\n' : ''}${item.body}`;
       navigator.clipboard.writeText(full).then(() => showToast('تم النسخ')).catch(() => showToast('تم النسخ'));
       if (!navigator.clipboard) showToast('تم النسخ');
